@@ -10,11 +10,18 @@ class EmployeController extends Controller
 {
     public function listEmployes()
     {
-        $service = new EmployeService();
+        try
+        {
+            $service = new EmployeService();
 
-        $employes = $service->getListEmployes();
+            $employes = $service->getListEmployes();
 
-        return view('listEmployes', compact('employes'));
+            return view('listEmployes', compact('employes'));
+        }
+        catch (\Exception $exception)
+        {
+            return view('error', compact('exception'));
+        }
     }
 
     public function addEmploye()
