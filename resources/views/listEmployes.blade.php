@@ -12,6 +12,7 @@
             <th>Prénom</th>
             <th>Intétêt</th>
             <th>Profil</th>
+            <th>Equipe</th>
             <th>Message</th>
             <th>Actions</th>
         </tr>
@@ -23,6 +24,7 @@
                 <td>{{ $emp->prenom }}</td>
                 <td>{{ $emp->interet }}</td>
                 <td>{{ $emp->profil }}</td>
+                <td>{{ $emp->libelle }}</td>
                 <td>{{ $emp->message }}</td>
                 <td><a href="{{ url('/editerEmploye/' . $emp->numEmp) }}">Afficher</a></td>
             </tr>

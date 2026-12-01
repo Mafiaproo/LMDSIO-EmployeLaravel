@@ -19,12 +19,20 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url("/listerEmployes") }}">Lister</a>
+                        <a class="nav-link" href="{{ url("/listerEmployes") }}">Lister Employes</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url("/ajoutEmploye") }}">Ajouter</a>
+                        <a class="nav-link" href="{{ url("/ajoutEmploye") }}">Ajouter Employes</a>
+                    </li>
+                    <div class="navbar-separator"></div>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url("/listerEquipes") }}">Lister Equipes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url("/ajoutEquipe") }}">Ajouter Equipes</a>
                     </li>
                 </ul>
+
             </div>
         </div>
     </nav>

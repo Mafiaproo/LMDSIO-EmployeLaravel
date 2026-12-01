@@ -12,7 +12,7 @@ class EmployeService
     {
         try
         {
-            $liste = Employe::query()->select()->orderBy('nom')->get();
+            $liste = Employe::query()->select("employe.*", "equipe.libelle")->join('equipe', 'employe.numEqui', '=', 'equipe.numEqui')->orderBy('nom')->get();
         }
         catch (QueryException $e)
         {
@@ -24,12 +24,28 @@ class EmployeService
 
     public function saveEmploye(Employe $employe)
     {
-        $employe->save();
+        try
+        {
+            $employe->save();
+        }
+        catch (QueryException $e)
+        {
+            $userMessage = "Une erreur est survenue lors de l'enregistrement de l'employe.";
+            throw new UserException($userMessage, $e->getMessage(), $e->getCode());
+        }
     }
 
     public function getEmploye(string $id)
     {
-        $employe = Employe::query()->find($id);
-        return $employe;
+        try
+        {
+            $employe = Employe::query()->find($id);
+            return $employe;
+        }
+        catch (QueryException $e)
+        {
+            $userMessage = "Une erreur est survenue lors de la récupération de l'employe.";
+            throw new UserException($userMessage, $e->getMessage(), $e->getCode());
+        }
     }
 }

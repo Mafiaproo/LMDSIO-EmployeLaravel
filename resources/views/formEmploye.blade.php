@@ -60,6 +60,16 @@
                 </div>
             </div>
             <div class="form-group">
+                <label class="col-md-3">Secteur :<span class="champ-obli">* requis</span></label>
+                <div class="col-md-6">
+                    <select required name="equipe">
+                        @foreach($equipes as $equi)
+                            <option @if($equi->numEqui == $employe->numEqui) selected @endif value="{{ $equi->numEqui }}">{{ $equi->libelle }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
                 <div class="col-md-12 col-md-offset-3">
                     <button type="submit" class="btn btn-primary">
                         Valider
